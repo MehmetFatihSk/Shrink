@@ -1,0 +1,3 @@
+bin/
+*-squished.mp4
+ffmpeg2pass-*.log*
