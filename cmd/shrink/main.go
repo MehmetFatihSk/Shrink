@@ -8,7 +8,7 @@ import (
 	"os"
 	"strings"
 
-	"squish/core"
+	"shrink/core"
 )
 
 const (
@@ -78,7 +78,7 @@ func main() {
 	)
 	flag.Usage = usage
 	// Go'nun flag paketi ilk konumsal argümanda durur; bu yüzden
-	// "squish video.mp4 --to 25mb" biçimi çalışmaz. Argümanları önce
+	// "shrink video.mp4 --to 25mb" biçimi çalışmaz. Argümanları önce
 	// bayraklar öne gelecek şekilde yeniden sıralıyoruz.
 	flag.CommandLine.Parse(reorderArgs(os.Args[1:]))
 
@@ -329,14 +329,14 @@ func fail(err error) {
 }
 
 func usage() {
-	fmt.Fprintf(os.Stderr, `squish -- videoyu tam olarak istediğin boyuta indirir
+	fmt.Fprintf(os.Stderr, `shrink -- videoyu tam olarak istediğin boyuta indirir
 
-  squish video.mp4 --to 25mb
-  squish video.mp4 --for whatsapp
-  squish video.mp4 --to 10mb --trim 0:30
-  squish *.mov --to 10mb --out ./sikistirilmis
+  shrink video.mp4 --to 25mb
+  shrink video.mp4 --for whatsapp
+  shrink video.mp4 --to 10mb --trim 0:30
+  shrink *.mov --to 10mb --out ./sikistirilmis
 
-Kalite ayarı yok: hedef boyutu söyle, çözünürlük ve bitrate'i squish seçsin.
+Kalite ayarı yok: hedef boyutu söyle, çözünürlük ve bitrate'i shrink seçsin.
 
 Seçenekler:
 `)

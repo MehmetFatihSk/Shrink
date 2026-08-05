@@ -1,3 +1,3 @@
-module squish
+module shrink
 
 go 1.22

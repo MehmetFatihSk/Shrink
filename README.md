@@ -1,9 +1,9 @@
-# squish
+# shrink
 
-**Videoyu tam olarak istediğin boyuta indirir.** Kalite ayarı yok — hedef boyutu söyle, çözünürlüğü ve bitrate'i squish seçsin.
+**Videoyu tam olarak istediğin boyuta indirir.** Kalite ayarı yok — hedef boyutu söyle, çözünürlüğü ve bitrate'i shrink seçsin.
 
 ```
-$ squish tatil.mov --for whatsapp
+$ shrink tatil.mov --for whatsapp
 
   tatil.mov 1.8 GB | 1920x1080 | 60fps | 0:40
   hedef  16.0 MB (whatsapp)
@@ -14,7 +14,7 @@ $ squish tatil.mov --for whatsapp
 
   devam? [E/h] e
 
-  ok /tmp/tatil-squished.mp4
+  ok /tmp/tatil-shrunk.mp4
     1.8 GB -> 15.5 MB  %99 küçüldü
 ```
 
@@ -26,17 +26,17 @@ Videoyu bir yere göndereceksin ve "dosya çok büyük" diyor. Mevcut seçenekle
 - **Masaüstü kodlayıcılarda** hedef boyut ya hiç yok ya da yıllar önce "güvenilmez" gerekçesiyle kaldırıldı. Kullanıcılar hâlâ istiyor.
 - **Web tabanlı sıkıştırıcılar** videonu tanımadığın bir sunucuya yüklemeni ister.
 
-squish tek soru sorar: kaç MB olsun?
+shrink tek soru sorar: kaç MB olsun?
 
 ## Kullanım
 
 ```bash
-squish video.mp4 --to 25mb            # açık hedef
-squish video.mp4 --for whatsapp       # hazır hedef
-squish video.mp4 --to 10mb --trim 0:30  # sadece ilk 30 saniye
-squish *.mov --to 10mb --out ./out    # toplu
-squish video.mp4 --to 25mb --dry-run  # sadece planı göster
-squish video.mp4                      # bayraksız: 25 MB
+shrink video.mp4 --to 25mb            # açık hedef
+shrink video.mp4 --for whatsapp       # hazır hedef
+shrink video.mp4 --to 10mb --trim 0:30  # sadece ilk 30 saniye
+shrink *.mov --to 10mb --out ./out    # toplu
+shrink video.mp4 --to 25mb --dry-run  # sadece planı göster
+shrink video.mp4                      # bayraksız: 25 MB
 ```
 
 Hazır hedefler:
@@ -79,7 +79,7 @@ video_bitrate = (hedef_bayt x 8 x 0.98) / süre - ses_bitrate
 bpp = bitrate / (genişlik x yükseklik x fps)
 ```
 
-h264 için ~0.065 bpp altı gözle görülür bozulma demek. squish, hedefi tutturan bitrate'te **kabul edilebilir görünecek en yüksek çözünürlüğü** seçer — önce fps'i düşürür (60->30, en az fark edilen ödün), sonra gerekirse çözünürlüğü.
+h264 için ~0.065 bpp altı gözle görülür bozulma demek. shrink, hedefi tutturan bitrate'te **kabul edilebilir görünecek en yüksek çözünürlüğü** seçer — önce fps'i düşürür (60->30, en az fark edilen ödün), sonra gerekirse çözünürlüğü.
 
 **3. İki geçiş + doğrulama.** Hedef bitrate iki geçişle kodlanır, sonra çıktı ölçülür. Hedefin üstündeyse bitrate düzeltilip yeniden kodlanır. Boyut hedeflemesini "güvenilmez" bulan araçların atladığı adım bu: tek geçişte tahmin edersen tutmaz, ölçüp düzeltirsen tutar.
 
@@ -94,7 +94,7 @@ h264 için ~0.065 bpp altı gözle görülür bozulma demek. squish, hedefi tutt
 
 ## Kurulum
 
-Kodlama için ffmpeg gerekir (squish onu çağırır):
+Kodlama için ffmpeg gerekir (shrink onu çağırır):
 
 ```bash
 brew install ffmpeg          # macOS
@@ -105,12 +105,12 @@ winget install ffmpeg        # Windows
 Sonra:
 
 ```bash
-go build -o squish ./cmd/squish
+go build -o shrink ./cmd/shrink
 ```
 
 ## Kapsam
 
-squish tek iş yapar: hedef boyuta indirmek. Kesme, kırpma, filtre, altyazı, watermark, format dönüştürme **yoktur** ve eklenmeyecek — bunlar için genel amaçlı kodlama araçları zaten var. `--trim` tek istisna, çünkü o hedefe ulaşmanın bir yolu: kaliteden değil süreden ödün vermek.
+shrink tek iş yapar: hedef boyuta indirmek. Kesme, kırpma, filtre, altyazı, watermark, format dönüştürme **yoktur** ve eklenmeyecek — bunlar için genel amaçlı kodlama araçları zaten var. `--trim` tek istisna, çünkü o hedefe ulaşmanın bir yolu: kaliteden değil süreden ödün vermek.
 
 ## Durum
 

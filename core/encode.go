@@ -36,7 +36,7 @@ func Encode(p *Plan, outPath string, prog Progress) (*Result, error) {
 		return nil, err
 	}
 
-	logDir, err := os.MkdirTemp("", "squish-")
+	logDir, err := os.MkdirTemp("", "shrink-")
 	if err != nil {
 		return nil, err
 	}
@@ -147,7 +147,7 @@ func runPass(p *Plan, kbps, pass int, passlog, outPath, stage string, prog Progr
 // OutputPath, kaynak dosya için varsayılan çıktı yolunu üretir.
 func OutputPath(srcPath, outDir string) string {
 	base := filepath.Base(srcPath)
-	name := strings.TrimSuffix(base, filepath.Ext(base)) + "-squished.mp4"
+	name := strings.TrimSuffix(base, filepath.Ext(base)) + "-shrunk.mp4"
 	if outDir == "" {
 		outDir = filepath.Dir(srcPath)
 	}
