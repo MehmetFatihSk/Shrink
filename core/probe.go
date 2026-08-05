@@ -1,6 +1,7 @@
 package core
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -70,10 +71,25 @@ func Probe(path string) (*MediaInfo, error) {
 		return nil, fmt.Errorf("%s bir klasör", path)
 	}
 
-	out, err := exec.Command("ffprobe", "-v", "error", "-print_format", "json",
-		"-show_format", "-show_streams", path).Output()
+	cmd := exec.Command("ffprobe", "-v", "error", "-print_format", "json",
+		"-show_format", "-show_streams", path)
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	out, err := cmd.Output()
 	if err != nil {
-		return nil, fmt.Errorf("%s okunamadı (desteklenmeyen dosya olabilir)", path)
+		// ffprobe'un kendi mesajı sebebi söyler: izin hatası mı, bozuk
+		// dosya mı, desteklenmeyen format mı. Yutmak teşhisi imkânsız kılar.
+		msg := strings.TrimSpace(stderr.String())
+		if msg == "" {
+			msg = err.Error()
+		}
+		if strings.Contains(msg, "Operation not permitted") {
+			return nil, fmt.Errorf("%s okunamadı: erişim izni yok.\n"+
+				"    macOS bu klasöre erişimi engelliyor olabilir. Sistem Ayarları >\n"+
+				"    Gizlilik ve Güvenlik > Dosyalar ve Klasörler bölümünden Terminal'e\n"+
+				"    izin ver, ya da dosyayı başka bir klasöre kopyalayıp dene.", path)
+		}
+		return nil, fmt.Errorf("%s okunamadı: %s", path, msg)
 	}
 
 	var p ffprobeOutput
