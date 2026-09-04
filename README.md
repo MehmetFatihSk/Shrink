@@ -28,6 +28,66 @@ Videoyu bir yere göndereceksin ve "dosya çok büyük" diyor. Mevcut seçenekle
 
 shrink tek soru sorar: kaç MB olsun?
 
+## Kurulum
+
+Hazır binary henüz yok, kaynaktan derleniyor. Üç adım.
+
+### 1. ffmpeg kur
+
+shrink kodlama işini ffmpeg'e yaptırır, önce o gerekir:
+
+```bash
+brew install ffmpeg          # macOS (Homebrew)
+sudo apt install ffmpeg      # Debian / Ubuntu
+winget install ffmpeg        # Windows
+```
+
+Doğrula:
+
+```bash
+ffmpeg -version
+```
+
+### 2. shrink'i derle
+
+Go 1.22 veya üstü gerekir — [go.dev/dl](https://go.dev/dl) adresinden kurulur.
+
+```bash
+git clone https://github.com/KULLANICI/shrink.git
+cd shrink
+go build -o shrink ./cmd/shrink
+```
+
+### 3. Her yerden çalışsın diye PATH'e ekle
+
+```bash
+mv shrink /opt/homebrew/bin/      # macOS, Homebrew kuruluysa
+sudo mv shrink /usr/local/bin/    # macOS veya Linux, genel
+```
+
+Windows'ta `shrink.exe` dosyasını PATH'te olan bir klasöre koy.
+
+### 4. Çalıştığını doğrula
+
+```bash
+shrink
+```
+
+Karşına "Videoyu buraya sürükleyip bırak" satırı çıkıyorsa kurulum tamam.
+
+## Sorun giderme
+
+**`ffmpeg bulunamadı`** — 1. adım atlanmış ya da ffmpeg PATH'te değil. `ffmpeg -version` çalışmıyorsa kurulum eksiktir.
+
+**`command not found: shrink`** — binary PATH'te değil. 3. adımı atladıysan tam yolla çalıştırabilirsin: `./shrink video.mp4 --to 25mb`
+
+**macOS: `erişim izni yok`** — macOS, Terminal'in Masaüstü, Belgeler ve İndirilenler klasörlerine erişimini ayrıca izne bağlar. İki çözüm:
+
+- Sistem Ayarları → Gizlilik ve Güvenlik → Dosyalar ve Klasörler → Terminal → ilgili klasörü aç. Sonra Terminal'i tamamen kapatıp (`Cmd+Q`) yeniden aç.
+- Ya da videoyu ana klasörüne (`~`) taşı; orası korumalı değil.
+
+**Boşluklu dosya adları** — komut satırında tırnak gerekir: `shrink "Ekran Kaydı.mov" --to 25mb`. Sürükle-bırak modunda ( `shrink` yazıp Enter) buna gerek yok, program kendisi hallediyor.
+
 ## Kullanım
 
 Argümansız çalıştır, videoyu sürükleyip bırak:
@@ -115,33 +175,19 @@ h264 için ~0.065 bpp altı gözle görülür bozulma demek. shrink, hedefi tutt
     --trim 0:30   -> süreyi kısalt, çözünürlük korunsun
 ```
 
-## Kurulum
-
-Kodlama için ffmpeg gerekir (shrink onu çağırır):
-
-```bash
-brew install ffmpeg          # macOS
-sudo apt install ffmpeg      # Debian/Ubuntu
-winget install ffmpeg        # Windows
-```
-
-Sonra:
-
-```bash
-go build -o shrink ./cmd/shrink
-```
-
 ## Kapsam
 
 shrink tek iş yapar: hedef boyuta indirmek. Kesme, kırpma, filtre, altyazı, watermark, format dönüştürme **yoktur** ve eklenmeyecek — bunlar için genel amaçlı kodlama araçları zaten var. `--trim` tek istisna, çünkü o hedefe ulaşmanın bir yolu: kaliteden değil süreden ödün vermek.
 
 ## Durum
 
-Çalışıyor, testleri var.
+Çalışıyor, testleri var. macOS'ta gerçek dosyalarla doğrulandı.
 
-- [ ] Preset limitlerinin doğrulanması — platform limitleri değişiyor
+- [ ] Hazır binary'ler (şu an kaynaktan derleniyor)
 - [ ] Windows ve Linux'ta test
 - [ ] h265/AV1 opsiyonel bayrak olarak
+
+Preset limitleri Ağustos 2026'da doğrulandı; platformlar değiştirdikçe güncellenmesi gerekir.
 
 ## Lisans
 
