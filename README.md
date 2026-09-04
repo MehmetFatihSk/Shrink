@@ -48,15 +48,20 @@ Doğrula:
 ffmpeg -version
 ```
 
-### 2. shrink'i derle
+### 2. shrink'i indir ve derle
 
-Go 1.22 veya üstü gerekir — [go.dev/dl](https://go.dev/dl) adresinden kurulur.
+Bu sayfadaki yeşil **Code** butonuna bas, **Download ZIP** de. İndirilen dosyayı çift tıklayıp aç.
+
+Derlemek için Go 1.22 veya üstü gerekir — [go.dev/dl](https://go.dev/dl) adresinden kurulur.
+
+Terminalde açtığın klasöre gir ve derle:
 
 ```bash
-git clone https://github.com/KULLANICI/shrink.git
-cd shrink
+cd ~/Downloads/shrink-main
 go build -o shrink ./cmd/shrink
 ```
+
+Git kullanmayı tercih edersen klonlayabilirsin de; sonuç aynı.
 
 ### 3. Her yerden çalışsın diye PATH'e ekle
 
