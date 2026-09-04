@@ -1,4 +1,4 @@
-# shrink
+# Shrink
 
 **Videoyu tam olarak istediğin boyuta indirir.** Kalite ayarı yok — hedef boyutu söyle, çözünürlüğü ve bitrate'i shrink seçsin.
 
