@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bufio"
 	"errors"
 	"flag"
 	"fmt"
@@ -89,6 +88,12 @@ func main() {
 
 	files := flag.Args()
 	if len(files) == 0 {
+		// Argümansız ve terminaldeyse etkileşimli oturum aç. Boru veya
+		// betik içinde eski davranış korunur: kullanım metni basılır.
+		if isTTY && flag.NFlag() == 0 {
+			runInteractive()
+			return
+		}
 		flag.Usage()
 		os.Exit(2)
 	}
@@ -136,7 +141,9 @@ func main() {
 		fmt.Println(c(dim, "iptal edildi"))
 		return
 	}
-	runAll(jobs, *quiet)
+	if runAll(jobs, *quiet) > 0 {
+		os.Exit(1)
+	}
 }
 
 func resolveTarget(to, forName string) (int64, string, error) {
@@ -258,11 +265,11 @@ func confirm(jobs []job) bool {
 	}
 	fmt.Print(prompt)
 
-	line, err := bufio.NewReader(os.Stdin).ReadString('\n')
-	if err != nil {
+	line, ok := readLine()
+	if !ok {
 		return def
 	}
-	switch strings.ToLower(strings.TrimSpace(line)) {
+	switch strings.ToLower(line) {
 	case "e", "evet", "y", "yes":
 		return true
 	case "":
@@ -272,7 +279,8 @@ func confirm(jobs []job) bool {
 	}
 }
 
-func runAll(jobs []job, quiet bool) {
+// runAll, işleri sırayla kodlar ve başarısız olan sayısını döner.
+func runAll(jobs []job, quiet bool) int {
 	failed := 0
 	for _, j := range jobs {
 		if j.err != nil {
@@ -307,9 +315,7 @@ func runAll(jobs []job, quiet bool) {
 			core.HumanSize(j.plan.Source.SizeBytes), c(bold, core.HumanSize(res.SizeBytes)),
 			c(green, fmt.Sprintf("%%%.0f küçüldü", saved)), note)
 	}
-	if failed > 0 {
-		os.Exit(1)
-	}
+	return failed
 }
 
 func drawBar(stage string, f float64) {

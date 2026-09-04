@@ -30,6 +30,29 @@ shrink tek soru sorar: kaç MB olsun?
 
 ## Kullanım
 
+Argümansız çalıştır, videoyu sürükleyip bırak:
+
+```
+$ shrink
+
+  shrink -- videoyu tam olarak istediğin boyuta indirir
+
+  Videoyu buraya sürükleyip bırak, Enter'a bas:
+  > ~/tatil.mov
+
+  tatil.mov 121.5 MB | 2804x1210 | 34.5fps | 0:28
+
+  Hedef boyut:
+    1) WhatsApp   16.0 MB
+    2) E-posta    18.0 MB
+    3) Discord    10.0 MB
+    4) Telegram   2.0 GB
+    5) Kendim yazayım
+  Seçim [1-5]: 1
+```
+
+Ya da doğrudan komutla:
+
 ```bash
 shrink video.mp4 --to 25mb            # açık hedef
 shrink video.mp4 --for whatsapp       # hazır hedef
