@@ -196,4 +196,4 @@ Preset limitleri Ağustos 2026'da doğrulandı; platformlar değiştirdikçe gü
 
 ## Lisans
 
-MIT
+MIT -- ayrıntı için [LICENSE](LICENSE).
