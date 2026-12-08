@@ -3,19 +3,19 @@
 **Videoyu tam olarak istediğin boyuta indirir.** Kalite ayarı yok — hedef boyutu söyle, çözünürlüğü ve bitrate'i shrink seçsin.
 
 ```
-$ shrink tatil.mov --for whatsapp
+$ shrink tatil.mov --for discord
 
-  tatil.mov 1.8 GB | 1920x1080 | 60fps | 0:40
-  hedef  16.0 MB (whatsapp)
+  tatil.mov 121.5 MB | 2804x1210 | 34.5fps | 0:28
+  hedef  20.0 MB (discord)
 
-  plan   1600x900 | 30fps | h264 3008k | aac 128k stereo
-  kalite [###-] kabul edilebilir (bpp 0.070)
-  ödün   çözünürlük 1080p -> 900p | 60fps -> 30fps
+  plan   2502x1080 | 30fps | h264 5582k | sessiz
+  kalite [###-] kabul edilebilir (bpp 0.069)
+  ödün   çözünürlük 1210p -> 1080p | 34.5fps -> 30fps
 
   devam? [E/h] e
 
-  ok /tmp/tatil-shrunk.mp4
-    1.8 GB -> 15.5 MB  %99 küçüldü
+  ok tatil-shrunk.mp4
+    121.5 MB -> 19.9 MB  %84 küçüldü
 ```
 
 ## Neden
