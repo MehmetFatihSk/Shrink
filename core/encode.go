@@ -67,8 +67,12 @@ func Encode(p *Plan, outPath string, prog Progress) (*Result, error) {
 		// %3 pay bırakılıyor, aksi halde sınırda yine aşabiliyor.
 		corrected := int(float64(kbps) * float64(p.TargetBytes) / float64(st.Size()) * 0.97)
 		if corrected < minVideoKbps || attempt == maxAttempts {
-			return &Result{outPath, st.Size(), attempt, kbps},
-				fmt.Errorf("hedef tutturulamadı: %s (hedef %s)", HumanSize(st.Size()), HumanSize(p.TargetBytes))
+			// Hedefin üstünde dosya bırakmıyoruz. Aracın tek vaadi boyutun
+			// aşılmaması; yarım kalan çıktıyı diskte bırakmak kullanıcıya
+			// "oldu" izlenimi verir ve o vaadi sessizce bozar.
+			os.Remove(outPath)
+			return nil, fmt.Errorf("hedef tutturulamadı: en iyi deneme %s, hedef %s -- çıktı yazılmadı, daha büyük bir hedef dene",
+				HumanSize(st.Size()), HumanSize(p.TargetBytes))
 		}
 		kbps = corrected
 	}

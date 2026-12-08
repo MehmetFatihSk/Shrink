@@ -9,7 +9,7 @@ import (
 
 // Presets, yaygın paylaşım hedeflerinin boyut limitleri.
 //
-// Değerler Ağustos 2026'da doğrulandı. Platformlar limitlerini değiştirir;
+// Değerler Aralık 2026'da gözden geçirildi. Platformlar limitlerini değiştirir;
 // kullanıcı her zaman --to ile ezebilir.
 //
 // E-posta hedefleri neden limitin altında: ekler MIME içinde base64
@@ -17,10 +17,10 @@ import (
 // ~33 MB'a çıkar ve Gmail'in 25 MB sınırını aşar. Bu yüzden ham dosya
 // hedefi limit/1.33 olarak alınıyor.
 var Presets = map[string]string{
-	"whatsapp": "16mb", // satır içi video sınırı
+	"whatsapp": "64mb", // satır içi video sınırı (yavaş bağlantıda düşebilir)
 	"email":    "18mb", // Gmail 25 MB gönderim sınırı / 1.33 base64 payı
 	"outlook":  "14mb", // Outlook.com 20 MB sınırı / 1.33
-	"discord":  "10mb", // ücretsiz katman; Nitro ve sunucu boost'u yükseltir
+	"discord":  "20mb", // ücretsiz katman; Nitro ve sunucu boost'u yükseltir
 	"telegram": "2gb",  // ücretsiz katman; Premium 4 GB
 	"slack":    "1gb",
 }

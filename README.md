@@ -131,16 +131,16 @@ Hazır hedefler:
 
 | Ad | Hedef | Not |
 |---|---|---|
-| `whatsapp` | 16 MB | Satır içi video sınırı |
+| `whatsapp` | 64 MB | Satır içi video; yavaş bağlantıda daha düşük olabilir |
 | `email` | 18 MB | Gmail 25 MB sınırı, base64 payı düşülmüş |
 | `outlook` | 14 MB | Outlook.com 20 MB sınırı, base64 payı düşülmüş |
-| `discord` | 10 MB | Ücretsiz katman; Nitro ve sunucu boost'u yükseltir |
+| `discord` | 20 MB | Ücretsiz katman; Nitro ve sunucu boost'u yükseltir |
 | `telegram` | 2 GB | Ücretsiz katman; Premium 4 GB |
 | `slack` | 1 GB | |
 
 **E-posta hedefleri neden limitin altında:** ekler MIME içinde base64 kodlanır, bu da dosyayı yaklaşık %33 şişirir. 25 MB'lik dosya postada ~33 MB olur ve Gmail'in sınırını aşar. Bu yüzden ham dosya hedefi `limit / 1.33`.
 
-Limitler Ağustos 2026'da doğrulandı. Kendi hedefin için `--to` kullan.
+Limitler Aralık 2026'da gözden geçirildi. Kendi hedefin için `--to` kullan.
 
 | Bayrak | Ne yapar |
 |---|---|
